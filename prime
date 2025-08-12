@@ -1,0 +1,20 @@
+echo "enter a number"
+read number
+if [ "$number" -le 1 ]; then
+  echo "$number is not a prime number."
+  exit 1
+fi
+if [ "$number" -eq 2 ] || [ "$number" -eq 3 ]; then
+  echo "$number is a prime number."
+  exit 0
+fi
+i=5
+while [ $(( i * i )) -le "$number" ]; do
+  if [ $(( number % i )) -eq 0 ] || [ $(( number % (i + 2) )) -eq 0 ]; then
+    echo "$number is not a prime number."
+    exit 0
+  fi
+  i=$(( i + 6 ))
+done
+echo "number is a prime number"
+
